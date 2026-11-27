@@ -37,7 +37,7 @@ app.get("/keiyo_add", (req, res) => {
  ]
 
  app.get("/keiyo2", (req, res) => {
- 
+  
   res.render('keiyo2', {data: station2} );
 });
 
