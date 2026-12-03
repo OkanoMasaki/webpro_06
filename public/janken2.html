@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>じゃんけん2</title>
+</head>
+<body>
+  <h1>じゃんけんゲーム</h1>
+
+  <form action="/janken2" method="get">
+    <p>出す手を選択してください。</p>
+
+    <input type="radio" name="hand" value="グー" checked>グー
+    <input type="radio" name="hand" value="チョキ">チョキ
+    <input type="radio" name="hand" value="パー">パー
+
+    <input type="hidden" name="win" value="0">
+    <input type="hidden" name="total" value="0">
+
+    <input type="submit" value="じゃんけん">
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>じゃんけん2</title>
+</head>
+<body>
+  <h1>じゃんけんゲーム</h1>
+
+  <p>あなた：<%= your %></p>
+  <p>コンピュータ：<%= cpu %></p>
+  <p>結果：<%= judgement %></p>
+
+  <p>対戦回数：<%= total %> 回</p>
+  <p>勝利回数：<%= win %> 回</p>
+  <p>勝率：<%= (win / total * 100).toFixed(1) %> %</p>
+
+  <hr>
+
+  <form action="/janken2" method="get">
+    <p>出す手を選択してください。</p>
+
+    <input type="radio" name="hand" value="グー" checked>グー
+    <input type="radio" name="hand" value="チョキ">チョキ
+    <input type="radio" name="hand" value="パー">パー
+
+    <input type="hidden" name="win" value="<%= win %>">
+    <input type="hidden" name="total" value="<%= total %>">
+
+    <input type="submit" value="じゃんけん">
+  </form>
+
+  <p><a href="/public/janken2.html">リセット</a></p>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>楽曲登録</title>
+</head>
+<body>
+    <h2>楽曲登録</h2>
+
+    <form action="/music_add">
+        <label for="id">ID</label>
+        <input type="number" name="id" id="id" required>
+        <br>
+
+        <label for="title">曲名</label>
+        <input type="text" name="title" id="title" required>
+        <br>
+
+        <label for="artist">アーティスト</label>
+        <input type="text" name="artist" id="artist" required>
+        <br>
+
+        <label for="year">発売年</label>
+        <input type="number" name="year" id="year" required>
+        <br>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/music">楽曲一覧に戻る</a>
+</body>
+</html>
