@@ -33,7 +33,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
     - [×] HTTPメソッドとリソース名一覧 :writing_hand:
     - [×] データ構造 :writing_hand:
     - [×] リソース名ごとの機能の詳細 :writing_hand:
-    - [ ] Githubへの登録 :computer:
+    - [×] Githubへの登録 :computer:
 
   - [ ] バンドセットリスト
     - [ ] データ構造の決定 :thinking:
