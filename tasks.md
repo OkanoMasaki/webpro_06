@@ -22,17 +22,19 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [×] Githubへの登録 :computer:
 
 - [ ] 開発者向けドキュメントの作業
-  - [ ] ドキュメントの構成の検討 :thinking:
-  - [ ] ポケモン育成論
-    - [ ] データ構造の決定 :thinking:
-    - [ ] ページ構造の検討 :thinking:
-    - [ ] ページ遷移の検討 :thinking:
-    - [ ] HTTPメソッドとリソース名の決定
-    - [ ] ページ遷移図の作成 :writing_hand:
-    - [ ] 概要 :writing_hand:
-    - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-    - [ ] データ構造 :writing_hand:
-    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [×] ドキュメントの構成の検討 :thinking:
+  - [×] ポケモン育成論
+    - [×] データ構造の決定 :thinking:
+    - [×] ページ構造の検討 :thinking:
+    - [×] ページ遷移の検討 :thinking:
+    - [×] HTTPメソッドとリソース名の決定
+    - [×] ページ遷移図の作成 :writing_hand:
+    - [×] 概要 :writing_hand:
+    - [×] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [×] データ構造 :writing_hand:
+    - [×] リソース名ごとの機能の詳細 :writing_hand:
+    - [ ] Githubへの登録 :computer:
+
   - [ ] バンドセットリスト
     - [ ] データ構造の決定 :thinking:
     - [ ] ページ構造の検討 :thinking:
@@ -43,6 +45,8 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
     - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
     - [ ] データ構造 :writing_hand:
     - [ ] リソース名ごとの機能の詳細 :writing_hand:
+    - [ ] Githubへの登録 :computer:
+
   - [ ] 声優データベース
     - [ ] データ構造の決定 :thinking:
     - [ ] ページ構造の検討 :thinking:
@@ -53,7 +57,9 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
     - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
     - [ ] データ構造 :writing_hand:
     - [ ] リソース名ごとの機能の詳細 :writing_hand:
-  - [ ] Githubへの登録 :computer:
+    - [] Githubへの登録 :computer:
+
+  
 
 - [ ] プログラムの実装 :computer:
   - [ ] ポケモン育成論
