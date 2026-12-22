@@ -8,56 +8,56 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 詳しい書式はこのページのソースコードを参照すること．
 ※絵文字はGithub拡張なので，Github上で確認すること
 
-- [×] 全体的な構想の検討
-  - [×] 対象とするシステムの決定 :thinking:
-    - [×] ポケモン育成論
-    - [×] バンドセットリスト
-    - [×] 声優データベース
-  - [×] 各システムの目的の決定
-  - [×] 各システムの機能の検討
-  - [×] 共通仕様の決定
-  - [×] リソース名の命名規則の決定
-  - [×] ページ遷移の統一方法の検討
-  - [×] ディレクトリ構成の決定
-  - [×] Githubへの登録 :computer:
+- [x] 全体的な構想の検討
+  - [x] 対象とするシステムの決定 :thinking:
+    - [x] ポケモン育成論
+    - [x] バンドセットリスト
+    - [x] 声優データベース
+  - [x] 各システムの目的の決定
+  - [x] 各システムの機能の検討
+  - [x] 共通仕様の決定
+  - [x] リソース名の命名規則の決定
+  - [x] ページ遷移の統一方法の検討
+  - [x] ディレクトリ構成の決定
+  - [x] Githubへの登録 :computer:
 
-- [×] 開発者向けドキュメントの作業
-  - [×] ドキュメントの構成の検討 :thinking:
-  - [×] ポケモン育成論
-    - [×] データ構造の決定 :thinking:
-    - [×] ページ構造の検討 :thinking:
-    - [×] ページ遷移の検討 :thinking:
-    - [×] HTTPメソッドとリソース名の決定
-    - [×] ページ遷移図の作成 :writing_hand:
-    - [×] 概要 :writing_hand:
-    - [×] HTTPメソッドとリソース名一覧 :writing_hand:
-    - [×] データ構造 :writing_hand:
-    - [×] リソース名ごとの機能の詳細 :writing_hand:
-    - [×] Githubへの登録 :computer:
+- [x] 開発者向けドキュメントの作業
+  - [x] ドキュメントの構成の検討 :thinking:
+  - [x] ポケモン育成論
+    - [x] データ構造の決定 :thinking:
+    - [x] ページ構造の検討 :thinking:
+    - [x] ページ遷移の検討 :thinking:
+    - [x] HTTPメソッドとリソース名の決定
+    - [x] ページ遷移図の作成 :writing_hand:
+    - [x] 概要 :writing_hand:
+    - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [x] データ構造 :writing_hand:
+    - [x] リソース名ごとの機能の詳細 :writing_hand:
+    - [x] Githubへの登録 :computer:
 
-  - [ ] バンドセットリスト
-    - [×] データ構造の決定 :thinking:
-    - [×] ページ構造の検討 :thinking:
-    - [×] ページ遷移の検討 :thinking:
-    - [×] HTTPメソッドとリソース名の決定
-    - [×] ページ遷移図の作成 :writing_hand:
-    - [×] 概要 :writing_hand:
-    - [×] HTTPメソッドとリソース名一覧 :writing_hand:
-    - [×] データ構造 :writing_hand:
-    - [×] リソース名ごとの機能の詳細 :writing_hand:
-    - [ ] Githubへの登録 :computer:
+  - [x] バンドセットリスト
+    - [x] データ構造の決定 :thinking:
+    - [x] ページ構造の検討 :thinking:
+    - [x] ページ遷移の検討 :thinking:
+    - [x] HTTPメソッドとリソース名の決定
+    - [x] ページ遷移図の作成 :writing_hand:
+    - [x] 概要 :writing_hand:
+    - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [x] データ構造 :writing_hand:
+    - [x] リソース名ごとの機能の詳細 :writing_hand:
+    - [x] Githubへの登録 :computer:
 
   - [ ] 声優データベース
-    - [ ] データ構造の決定 :thinking:
-    - [ ] ページ構造の検討 :thinking:
-    - [ ] ページ遷移の検討 :thinking:
-    - [ ] HTTPメソッドとリソース名の決定
-    - [ ] ページ遷移図の作成 :writing_hand:
-    - [ ] 概要 :writing_hand:
-    - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-    - [ ] データ構造 :writing_hand:
-    - [ ] リソース名ごとの機能の詳細 :writing_hand:
-    - [] Githubへの登録 :computer:
+    - [x] データ構造の決定 :thinking:
+    - [x] ページ構造の検討 :thinking:
+    - [x] ページ遷移の検討 :thinking:
+    - [x] HTTPメソッドとリソース名の決定
+    - [x] ページ遷移図の作成 :writing_hand:
+    - [x] 概要 :writing_hand:
+    - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [x] データ構造 :writing_hand:
+    - [x] リソース名ごとの機能の詳細 :writing_hand:
+    - [ ] Githubへの登録 :computer:
 
   
 
