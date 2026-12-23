@@ -617,4 +617,10 @@ app.post("/pokemon/update/:number", (req, res) => {
   res.redirect('/pokemon');
 });
 
+// Delete
+app.get("/pokemon/delete/:number", (req, res) => {
+  pokemon.splice(req.params.number, 1);
+  res.redirect('/pokemon');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
