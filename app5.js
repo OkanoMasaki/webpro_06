@@ -477,11 +477,144 @@ app.get("/pokemon", (req, res) => {
   res.render('pokemon', {data: pokemon});
 });
 
+// Create
+app.get("/pokemon/create", (req, res) => {
+  res.redirect('/public/pokemon_new.html');
+});
+
 // Read
 app.get("/pokemon/:number", (req, res) => {
   const number = req.params.number;
   const detail = pokemon[number];
   res.render('pokemon_detail', {id: number, data: detail});
+});
+
+// Create
+app.post("/pokemon", (req, res) => {
+  const id = pokemon.length + 1;
+  const name = req.body.name;
+  const build = req.body.build;
+
+  const type1 = req.body.type1;
+  const type2 = req.body.type2;
+  const ability = req.body.ability;
+
+  const nature = req.body.nature;
+  const upStat = req.body.upStat;
+  const downStat = req.body.downStat;
+
+  const hp = Number(req.body.hp);
+  const attack = Number(req.body.attack);
+  const defense = Number(req.body.defense);
+  const spAttack = Number(req.body.spAttack);
+  const spDefense = Number(req.body.spDefense);
+  const speed = Number(req.body.speed);
+
+  const hpPoint = Number(req.body.hpPoint);
+  const attackPoint = Number(req.body.attackPoint);
+  const defensePoint = Number(req.body.defensePoint);
+  const spAttackPoint = Number(req.body.spAttackPoint);
+  const spDefensePoint = Number(req.body.spDefensePoint);
+  const speedPoint = Number(req.body.speedPoint);
+
+  const move1 = req.body.move1;
+  const move2 = req.body.move2;
+  const move3 = req.body.move3;
+  const move4 = req.body.move4;
+  const dexNumber = Number(req.body.dexNumber);
+
+  const item = req.body.item;
+
+  const image = req.body.image;
+
+  pokemon.push({
+    id: id,
+    name: name,
+    build: build,
+
+    type1: type1,
+    type2: type2,
+    ability: ability,
+
+    nature: nature,
+    upStat: upStat,
+    downStat: downStat,
+
+    hp: hp,
+    attack: attack,
+    defense: defense,
+    spAttack: spAttack,
+    spDefense: spDefense,
+    speed: speed,
+
+    hpPoint: hpPoint,
+    attackPoint: attackPoint,
+    defensePoint: defensePoint,
+    spAttackPoint: spAttackPoint,
+    spDefensePoint: spDefensePoint,
+    speedPoint: speedPoint,
+
+    move1: move1,
+    move2: move2,
+    move3: move3,
+    move4: move4,
+    dexNumber: dexNumber,
+
+    item: item,
+
+    image: image
+  });
+
+  console.log(pokemon);
+  res.render('pokemon', {data: pokemon});
+});
+
+// Edit
+app.get("/pokemon/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = pokemon[number];
+  res.render('pokemon_edit', {id: number, data: detail});
+});
+
+// Update
+app.post("/pokemon/update/:number", (req, res) => {
+  pokemon[req.params.number].name = req.body.name;
+  pokemon[req.params.number].build = req.body.build;
+
+  pokemon[req.params.number].type1 = req.body.type1;
+  pokemon[req.params.number].type2 = req.body.type2;
+  pokemon[req.params.number].ability = req.body.ability;
+
+  pokemon[req.params.number].nature = req.body.nature;
+  pokemon[req.params.number].upStat = req.body.upStat;
+  pokemon[req.params.number].downStat = req.body.downStat;
+
+  pokemon[req.params.number].hp = Number(req.body.hp);
+  pokemon[req.params.number].attack = Number(req.body.attack);
+  pokemon[req.params.number].defense = Number(req.body.defense);
+  pokemon[req.params.number].spAttack = Number(req.body.spAttack);
+  pokemon[req.params.number].spDefense = Number(req.body.spDefense);
+  pokemon[req.params.number].speed = Number(req.body.speed);
+
+  pokemon[req.params.number].hpPoint = Number(req.body.hpPoint);
+  pokemon[req.params.number].attackPoint = Number(req.body.attackPoint);
+  pokemon[req.params.number].defensePoint = Number(req.body.defensePoint);
+  pokemon[req.params.number].spAttackPoint = Number(req.body.spAttackPoint);
+  pokemon[req.params.number].spDefensePoint = Number(req.body.spDefensePoint);
+  pokemon[req.params.number].speedPoint = Number(req.body.speedPoint);
+
+  pokemon[req.params.number].move1 = req.body.move1;
+  pokemon[req.params.number].move2 = req.body.move2;
+  pokemon[req.params.number].move3 = req.body.move3;
+  pokemon[req.params.number].move4 = req.body.move4;
+  pokemon[req.params.number].dexNumber = Number(req.body.dexNumber);
+
+  pokemon[req.params.number].item = req.body.item;
+
+  pokemon[req.params.number].image = req.body.image;
+
+  console.log(pokemon);
+  res.redirect('/pokemon');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
