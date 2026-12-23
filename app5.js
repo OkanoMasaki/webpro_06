@@ -387,7 +387,7 @@ let pokemon = [
     move2: "ドラゴンテール",
     move3: "ステルスロック",
     move4: "まきびし",
-    dexNumber: 455,
+    dexNumber: 445,
 
     item: "オボンのみ",
 
@@ -404,7 +404,7 @@ let pokemon = [
     ability: "げきりゅう",
 
     nature: "ずぶとい",
-    upStat: "spDefensePoint",
+    upStat: "defensePoint",
     downStat: "spAttackPoint",
 
     hp: 187,
@@ -475,6 +475,13 @@ let pokemon = [
 // 一覧
 app.get("/pokemon", (req, res) => {
   res.render('pokemon', {data: pokemon});
+});
+
+// Read
+app.get("/pokemon/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = pokemon[number];
+  res.render('pokemon_detail', {id: number, data: detail});
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
