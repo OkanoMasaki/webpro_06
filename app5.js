@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -234,5 +236,243 @@ app.get("/music_add", (req, res) => {
 
   res.redirect("/music");
 });
+
+//===================システム① ポケモン育成論================================
+
+// 初期データ
+let pokemon = [
+  
+  {
+    id: 1,
+    name: "ゲンガー",
+    build: " ",
+
+    type1: "ゴースト",
+    type2: "どく",
+    ability: "のろわれボディ",
+
+    nature: "おくびょう",
+    upStat: "speedPoint",
+    downStat: "attackPoint",
+
+    hp: 159,
+    attack: 76,
+    defense: 80,
+    spAttack: 160,
+    spDefense: 95,
+    speed: 178,
+
+    hpPoint: 24,
+    attackPoint: 0,
+    defensePoint: 0,
+    spAttackPoint: 10,
+    spDefensePoint: 0,
+    speedPoint: 32,
+
+    move1: "たたりめ",
+    move2: "ヘドロウェーブ",
+    move3: "おにび",
+    move4: "いたみわけ",
+    dexNumber: 94,
+
+    item: "ゲンガナイト",
+
+    image: " ",
+  },
+
+  {
+    id: 2,
+    name: "グライオン",
+    build: " ",
+
+    type1: "じめん",
+    type2: "ひこう",
+    ability: "ぽいずんひーる",
+
+    nature: "わんぱく",
+    upStat: "defensePoint",
+    downStat: "spAttackPoint",
+
+    hp: 179,
+    attack: 115,
+    defense: 176,
+    spAttack: 58,
+    spDefense: 117,
+    speed: 115,
+
+    hpPoint: 29,
+    attackPoint: 0,
+    defensePoint: 15,
+    spAttackPoint: 0,
+    spDefensePoint: 22,
+    speedPoint: 0,
+
+    move1: "じしん",
+    move2: "とんぼがえり",
+    move3: "まもる",
+    move4: "どくどく",
+    dexNumber: 472,
+
+    item: "どくどくだま",
+
+    image: " ",
+  },
+  
+  {
+    id: 3,
+    name: "ヘイラッシャ",
+    build: " ",
+
+    type1: "みず",
+    type2: " ",
+    ability: "てんねん",
+
+    nature: "わんぱく",
+    upStat: "defensePoint",
+    downStat: "spAttackPoint",
+
+    hp: 257,
+    attack: 120,
+    defense: 154,
+    spAttack: 76,
+    spDefense: 114,
+    speed: 55,
+
+    hpPoint: 32,
+    attackPoint: 0,
+    defensePoint: 5,
+    spAttackPoint: 0,
+    spDefensePoint: 29,
+    speedPoint: 0,
+
+    move1: "ウェーブタックル",
+    move2: "まもる",
+    move3: "のろい",
+    move4: "ねむる",
+    dexNumber: 977,
+
+    item: "たべのこし",
+
+    image: " ",
+  }, 
+
+  {
+    id: 4,
+    name: "ガブリアス",
+    build: " ",
+
+    type1: "ドラゴン",
+    type2: "じめん",
+    ability: "さめはだ",
+
+    nature: "しんちょう",
+    upStat: "spDefensePoint",
+    downStat: "spAttackPoint",
+
+    hp: 215,
+    attack: 150,
+    defense: 147,
+    spAttack: 90,
+    spDefense: 117,
+    speed: 122,
+
+    hpPoint: 32,
+    attackPoint: 0,
+    defensePoint: 32,
+    spAttackPoint: 0,
+    spDefensePoint: 2,
+    speedPoint: 0,
+
+    move1: "じしん",
+    move2: "ドラゴンテール",
+    move3: "ステルスロック",
+    move4: "まきびし",
+    dexNumber: 455,
+
+    item: "オボンのみ",
+
+    image: " ",
+  }, 
+
+  {
+    id: 5,
+    name: "アシレーヌ",
+    build: " ",
+
+    type1: "みず",
+    type2: "フェアリー",
+    ability: "げきりゅう",
+
+    nature: "ずぶとい",
+    upStat: "spDefensePoint",
+    downStat: "spAttackPoint",
+
+    hp: 187,
+    attack: 84,
+    defense: 138,
+    spAttack: 148,
+    spDefense: 136,
+    speed: 80,
+
+    hpPoint: 32,
+    attackPoint: 0,
+    defensePoint: 32,
+    spAttackPoint: 2,
+    spDefensePoint: 0,
+    speedPoint: 0,
+
+    move1: "うたかたのアリア",
+    move2: "ムーンフォース",
+    move3: "クイックターン",
+    move4: "アクアジェット",
+    dexNumber: 730,
+
+    item: "とつげきチョッキ",
+
+    image: " ",
+  }, 
+
+  {
+    id: 6,
+    name: "ルカリオ",
+    build: " ",
+
+    type1: "かくとう",
+    type2: "はがね",
+    ability: "せいしんりょく",
+
+    nature: "ひかえめ",
+    upStat: "spAttackPoint",
+    downStat: "attackPoint",
+
+    hp: 171,
+    attack: 117,
+    defense: 102,
+    spAttack: 166,
+    spDefense: 91,
+    speed: 121,
+
+    hpPoint: 26,
+    attackPoint: 0,
+    defensePoint: 12,
+    spAttackPoint: 16,
+    spDefensePoint: 1,
+    speedPoint: 11,
+
+    move1: "はどうだん",
+    move2: "てっていこうせん",
+    move3: "あくのはどう",
+    move4: "しんくうは",
+    dexNumber: 448,
+
+    item: "ルカリオナイトZ",
+
+    image: " ",
+  }, 
+
+
+
+];
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

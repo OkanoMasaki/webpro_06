@@ -127,19 +127,33 @@ let pokemon = [
     type2: "じめん",
     nature: "ようき",
     ability: "さめはだ",
-    item: "きあいのタスキ",
-    hp: 4,
-    attack: 252,
-    defense: 0,
-    spAttack: 0,
-    spDefense: 0,
-    speed: 252,
+    // 実数値
+  　hp: 185,
+  　attack: 111,
+  　defense: 121,
+  　spAttack: 209,
+  　spDefense: 135,
+  　speed: 120,
+
+  　// 能力ポイント
+  　hpPoint: 32,
+  　attackPoint: 0,
+  　defensePoint: 23,
+  　spAttackPoint: 11,
+  　spDefensePoint: 0,
+  　speedPoint: 0,
+
+  　// 性格補正
+  　upStat: "spAttack",
+  　downStat: "attack",
+
     move1: "じしん",
     move2: "げきりん",
     move3: "がんせきふうじ",
     move4: "つるぎのまい",
-    memo: "攻撃と素早さを重視する．",
+    memo: " ",
     dexNumber: 445,
+    item: "きあいのタスキ",
     image: "garchomp.png"
   }
 ];

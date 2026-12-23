@@ -47,7 +47,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
     - [x] リソース名ごとの機能の詳細 :writing_hand:
     - [x] Githubへの登録 :computer:
 
-  - [ ] 声優データベース
+  - [x] 声優データベース
     - [x] データ構造の決定 :thinking:
     - [x] ページ構造の検討 :thinking:
     - [x] ページ遷移の検討 :thinking:
@@ -57,7 +57,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
     - [x] HTTPメソッドとリソース名一覧 :writing_hand:
     - [x] データ構造 :writing_hand:
     - [x] リソース名ごとの機能の詳細 :writing_hand:
-    - [ ] Githubへの登録 :computer:
+    - [x] Githubへの登録 :computer:
 
   
 
