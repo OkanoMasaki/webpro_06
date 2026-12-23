@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ポケモン育成論</title>
+</head>
+<body>
+
+  <h2>ポケモン育成論一覧</h2>
+
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>画像</th>
+      <th>全国図鑑番号</th>
+      <th>ポケモン名</th>
+      <th>育成論名</th>
+      <th>タイプ1</th>
+      <th>タイプ2</th>
+    </tr>
+
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td></td>
+        <td><%= row.dexNumber %></td>
+        <td><a href="/pokemon/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.build %></td>
+        <td><%= row.type1 %></td>
+        <td><%= row.type2 %></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+
+  <a href="/pokemon/create">育成論を追加する</a>
+
+</body>
+</html>

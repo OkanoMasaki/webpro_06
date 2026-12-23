@@ -324,7 +324,7 @@ let pokemon = [
     build: " ",
 
     type1: "みず",
-    type2: " ",
+    type2: "-",
     ability: "てんねん",
 
     nature: "わんぱく",
@@ -470,9 +470,11 @@ let pokemon = [
     image: " ",
   }, 
 
-
-
 ];
 
+// 一覧
+app.get("/pokemon", (req, res) => {
+  res.render('pokemon', {data: pokemon});
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
