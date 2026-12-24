@@ -654,4 +654,9 @@ let setlist = [
   },
 ];
 
+// 一覧
+app.get("/setlist", (req, res) => {
+  res.render('setlist', {data: setlist});
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
