@@ -241,7 +241,6 @@ app.get("/music_add", (req, res) => {
 
 // 初期データ
 let pokemon = [
-  
   {
     id: 1,
     name: "ゲンガー",
@@ -511,16 +510,13 @@ app.post("/pokemon", (req, res) => {
 
   pokemon.push({
     id: id,
+    dexNumber: dexNumber,
     name: name,
-    build: build,
-
     type1: type1,
     type2: type2,
     ability: ability,
-
+    item: item,
     nature: nature,
-    upStat: upStat,
-    downStat: downStat,
 
     hp: hp,
     attack: attack,
@@ -536,15 +532,13 @@ app.post("/pokemon", (req, res) => {
     spDefensePoint: spDefensePoint,
     speedPoint: speedPoint,
 
+    upStat: upStat,
+    downStat: downStat,
+
     move1: move1,
     move2: move2,
     move3: move3,
     move4: move4,
-    dexNumber: dexNumber,
-
-    item: item,
-
-    image: image
   });
 
   console.log(pokemon);
@@ -604,5 +598,60 @@ app.get("/pokemon/delete/:number", (req, res) => {
   pokemon.splice(req.params.number, 1);
   res.redirect('/pokemon');
 });
+
+//===================システム② バンドセットリスト============================//
+
+//初期データ
+let setlist = [
+  {
+     id: 1,
+     title: "踊り子",
+     artist: "Vaundy",
+     date: "2021/11/17",
+     duration: "3:49",
+     status: "演奏可能",
+     instruments: "Vo $ Key, Gt, Ba, Dr"
+  },
+
+  {
+     id: 2,
+     title: "シルエット",
+     artist: "KANA-BOON",
+     date: "2014/11/26",
+     duration: "4:01",
+     status: "練習中",
+     instruments: "Vo & Gt, Gt, Ba, Dr"
+  },
+
+  {
+     id: 3,
+     title: "インフェルノ",
+     artist: "Mrs. GREEN APPLE",
+     date: "2019/10/12",
+     duration: "3:33",
+     status: "練習中",
+     instruments: "Vo $ Gt, Gt, Ba, Dr"
+  },
+
+  {
+     id: 4,
+     title: "SUN",
+     artist: "星野源",
+     date: "2015/05/27",
+     duration: "3:42",
+     status: "未練習",
+     instruments: "Vo $ Key, Gt, Ba, Dr"
+  },
+
+  {
+     id: 5,
+     title: "小さな恋のうた",
+     artist: "MONGOL800",
+     date: "2001/09/16",
+     duration: "3:42",
+     status: "未練習",
+     instruments: "Vo, Gt, Ba, Dr"
+  },
+];
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
