@@ -5,7 +5,7 @@
 ### システムの目的
 
 本システムは，ポケモンの対戦に用いる育成論を登録・管理することを目的とする．
-ポケモンの性格，特性，持ち物，努力値，技構成などの情報を管理することで，利用者がポケモンの育成や対戦の準備を行う際に，必要な情報を容易に確認できるようにする．
+ポケモンの性格，特性，持ち物，，実数値，能力ポイント，技構成などの情報を管理することで，利用者がポケモンの育成や対戦の準備を行う際に，必要な情報を容易に確認できるようにする．
 
 ### 基本機能
 
@@ -19,138 +19,117 @@
 | データ編集 | 登録済みの育成論の内容を変更する． |
 | データ削除 | 不要となった育成論を削除する． |
 
-また，情報の視認性を向上させるため，以下の表示を行う．
-
-- ポケモンの画像の表示
-- 努力値の表形式による表示
-- 技構成の表示
-- タイプごとの色分け表示
 
 ### 開発方針
 
-本システムは，授業内で作成した京葉線システムを
-模倣して開発する．
-開発にはNode.js，Express，EJS，JavaScript，
-HTML及びCSSを使用する．
-
-データはJavaScriptの変数内に記録し，
-データベース及びREST APIは使用しない．
-
-HTTPメソッド，リソース名の命名規則及び
-ページ遷移については，京葉線システムを模倣するとともに，
-バンドセットリスト及び声優データベースとの統一を図る．
-
-また，画像及びCSSを用いることで，
-利用者にとって情報を確認しやすいページを作成する．
-
-プログラムの実装には，原則として授業内で使用した
-技術を用いるものとする．
-
-## HTTPメソッドとリソース名一覧
-
-
-本システムでは，京葉線システムのHTTPメソッドと
-リソース名の構造を模倣する．
-リソース名の基本部分を `/pokemon` とする．
-
-| HTTPメソッド | リソース名 | 処理内容 |
-|---|---|---|
-| GET | `/pokemon` | 育成論の一覧表示 |
-| GET | `/pokemon/:number` | 育成論の詳細表示 |
-| GET | `/pokemon/create` | 新規登録画面の表示 |
-| POST | `/pokemon` | 育成論の追加 |
-| GET | `/pokemon/edit/:number` | 編集画面の表示 |
-| POST | `/pokemon/update/:number` | 育成論の更新 |
-| GET | `/pokemon/delete/:number` | 育成論の削除 |
-
-なお，`:number` は配列 `pokemon` の添字を表す．
-IDや全国図鑑番号とは異なる．
-
-                              
+開発にはNode.js，Express，EJS，JavaScript，HTMLを使用する．
+データベースは使用せず，育成論のデータはJavaScriptのオブジェクトの配列を用いて管理する．
+HTTPメソッド，リソース名の命名規則及びページ遷移については，バンドセットリスト及び声優データベースとの統一を図る．
 
 ## データ構造
 
 ### データの管理方法
 
-本システムでは，京葉線システムの駅情報を管理する配列
-`station2` を模倣し，オブジェクトの配列 `pokemon` を用いて
-育成論のデータを管理する．
+本システムでは，オブジェクトの配列 `pokemon` を用いて育成論のデータを管理する．
+1つのオブジェクトは1つの育成論を表す．
 
-1つのオブジェクトは1つの育成論を表し，21個のプロパティを持つ．
-なお，同じポケモンについて複数の育成論を登録することも可能とする．
 
 ### データ項目
+
+データ項目は，基本情報，能力値(実数値，能力ポイント，性格・性格補正)，技構成の3部構成から成る．
+
+#### 基本情報
 
 | 項目名 | プロパティ名 | データ型 | データ例 |
 |---|---|---|---|
 | ID | id | Number | 1 |
-| ポケモン名 | name | String | ガブリアス |
-| 育成論名 | build | String | 物理アタッカー型 |
-| タイプ1 | type1 | String | ドラゴン |
-| タイプ2 | type2 | String | じめん |
-| 性格 | nature | String | ようき |
-| 特性 | ability | String | さめはだ |
-| 持ち物 | item | String | きあいのタスキ |
-| 努力値（HP） | hp | Number | 4 |
-| 努力値（攻撃） | attack | Number | 252 |
-| 努力値（防御） | defense | Number | 0 |
-| 努力値（特攻） | spAttack | Number | 0 |
-| 努力値（特防） | spDefense | Number | 0 |
-| 努力値（素早さ） | speed | Number | 252 |
+| 全国図鑑番号 | dexNumber | Number | 94 |
+| ポケモン名 | name | String | ゲンガー |
+| タイプ1 | type1 | String | ゴースト |
+| タイプ2 | type2 | String | どく |
+| 特性 | ability | String | のろわれボディ |
+| 性格 | nature | String | おくびょう |
+| 持ち物 | item | String | ゲンガナイト |
+| 性格 | nature | String | おくびょう |
+
+#### 能力値(実数値)
+
+| 項目名 | プロパティ名 | データ型 | データ例 |
+|---|---|---|---|
+| HP | hp | Number | 159 |
+| 攻撃 | attack | Number | 76 |
+| 防御 | defense | Number | 80 |
+| 特攻 | spAttack | Number | 160 |
+| 特防 | spDefense | Number | 95 |
+| 素早さ | speed | Number | 178 |
+
+#### 能力値(能力ポイント)
+
+| 項目名 | プロパティ名 | データ型 | データ例 |
+|---|---|---|---|
+| HP | hpPoint | Number | 24 |
+| 攻撃 | attackPoint | Number | 0 |
+| 防御 | defensePoint | Number | 0 |
+| 特攻 | spAttackPoint | Number | 10 |
+| 特防 | spDefensePoint | Number | 0 |
+| 素早さ | speedPoint | Number | 32 |
+
+#### 能力値(性格補正)
+
+| 項目名 | プロパティ名 | データ型 | データ例 |
+|---|---|---|---|
+| 上昇する能力 | upStat | String | speedPoint |
+| 下降する能力 | downStat | String | attackPoint |
+
+
+#### 技構成
+
+| 項目名 | プロパティ名 | データ型 | データ例 |
+|---|---|---|---|
 | 技1 | move1 | String | じしん |
 | 技2 | move2 | String | げきりん |
 | 技3 | move3 | String | がんせきふうじ |
 | 技4 | move4 | String | つるぎのまい |
-| 育成方針・備考 | memo | String | 攻撃と素早さを重視する． |
-| 全国図鑑番号 | dexNumber | Number | 445 |
-| 画像ファイル名 | image | String | garchomp.png |
 
-- IDは育成論を識別するための番号とする．
-- 全国図鑑番号はポケモンの種類を識別するための番号とする．
-- タイプが1種類の場合，タイプ2は空文字列とする．
-- 各能力の努力値は0～252の整数とし，合計は510以下とする．
-- 画像ファイル名には，表示する画像のファイル名を記録する．
+
 
 ### データの記述例
 
 ```javascript
 let pokemon = [
+  
   {
     id: 1,
-    name: "ガブリアス",
-    build: "物理アタッカー型",
-    type1: "ドラゴン",
-    type2: "じめん",
-    nature: "ようき",
-    ability: "さめはだ",
-    // 実数値
-  　hp: 185,
-  　attack: 111,
-  　defense: 121,
-  　spAttack: 209,
-  　spDefense: 135,
-  　speed: 120,
+    dexNumber: 94,
+    name: "ゲンガー",
 
-  　// 能力ポイント
-  　hpPoint: 32,
-  　attackPoint: 0,
-  　defensePoint: 23,
-  　spAttackPoint: 11,
-  　spDefensePoint: 0,
-  　speedPoint: 0,
+    type1: "ゴースト",
+    type2: "どく",
+    ability: "のろわれボディ",
+    item: "ゲンガナイト",
 
-  　// 性格補正
-  　upStat: "spAttack",
-  　downStat: "attack",
+    hp: 159,
+    attack: 76,
+    defense: 80,
+    spAttack: 160,
+    spDefense: 95,
+    speed: 178,
 
-    move1: "じしん",
-    move2: "げきりん",
-    move3: "がんせきふうじ",
-    move4: "つるぎのまい",
-    memo: " ",
-    dexNumber: 445,
-    item: "きあいのタスキ",
-    image: "garchomp.png"
+    hpPoint: 24,
+    attackPoint: 0,
+    defensePoint: 0,
+    spAttackPoint: 10,
+    spDefensePoint: 0,
+    speedPoint: 32,
+
+    nature: "おくびょう",
+    upStat: "speedPoint",
+    downStat: "attackPoint",
+
+    move1: "たたりめ",
+    move2: "ヘドロウェーブ",
+    move3: "おにび",
+    move4: "いたみわけ",
   }
 ];
 ```                      
@@ -159,50 +138,34 @@ let pokemon = [
 
 ### ページ構造
 
-本システムは，一覧表示ページ，詳細表示ページ，新規登録ページ，
-編集ページの4種類のページから構成される．
-各ページは，京葉線システムの対応するページを模倣して作成する．
+本システムは，一覧表示ページ，詳細表示ページ，新規登録ページ，編集ページの4種類のページから構成される．
 
 #### 一覧表示ページ
 
 登録されている育成論を表形式で一覧表示する．
 
 - 使用するファイル：`pokemon.ejs`
-- 京葉線システムの模倣元：`keiyo2.ejs`
 - 表示項目
   - ID
-  - ポケモンの画像
   - 全国図鑑番号
   - ポケモン名
-  - 育成論名
   - タイプ1・タイプ2
 - 操作項目
   - ポケモン名（詳細表示ページへのリンク）
   - 育成論を追加する
-  - トップページに戻る
 
 #### 詳細表示ページ
 
 一覧表示ページで選択した育成論の詳細情報を表示する．
-情報を確認しやすくするため，基本情報，努力値，技構成，
-育成方針・備考に分けて表示する．
+情報を確認しやすくするため，基本情報，能力値及び技構成に分けて表示する．
 
-- 使用するファイル：`pokemon_detail.ejs`
-- 京葉線システムの模倣元：`keiyo2_detail.ejs`
+- 使用するファイル：`views/pokemon_detail.ejs`
 - 表示項目
-  - ID
-  - ポケモンの画像
-  - 全国図鑑番号
-  - ポケモン名
-  - 育成論名
-  - タイプ1・タイプ2
-  - 性格
-  - 特性
-  - 持ち物
-  - 努力値（6項目）
-  - 技構成（4項目）
-  - 育成方針・備考
-  - 画像ファイル名
+  - 基本情報
+  - 実数値
+  - 能力ポイント
+  - 性格補正
+  - 技構成
 - 操作項目
   - 編集
   - 削除
@@ -213,19 +176,12 @@ let pokemon = [
 新たな育成論を登録するための入力フォームを表示する．
 
 - 使用するファイル：`pokemon_new.html`
-- 京葉線システムの模倣元：`keiyo2_new.html`
 - 入力項目
-  - ポケモン名
-  - 育成論名
-  - タイプ1・タイプ2
-  - 性格
-  - 特性
-  - 持ち物
-  - 努力値（6項目）
-  - 技構成（4項目）
-  - 育成方針・備考
-  - 全国図鑑番号
-  - 画像ファイル名
+  - 基本情報
+  - 実数値
+  - 能力ポイント
+  - 性格補正
+  - 技構成
 - 操作項目
   - 登録
   - 一覧に戻る
@@ -239,11 +195,12 @@ let pokemon = [
 各入力欄には，登録済みのデータを初期値として表示する．
 
 - 使用するファイル：`pokemon_edit.ejs`
-- 京葉線システムの模倣元：`keiyo2_edit.ejs`
 - 表示項目
   - ID
 - 入力項目
-  - 新規登録ページと同様の20項目
+  - 実数値
+  - 能力ポイント
+  - 性格補正
 - 操作項目
   - 更新
   - 詳細に戻る
@@ -253,7 +210,6 @@ let pokemon = [
 ### ページ遷移図
 
 本システムのページ遷移図を以下に示す．
-ページ遷移は京葉線システムを模倣し，
 一覧表示ページを中心とした構成とする．
 
 ```mermaid
@@ -276,9 +232,11 @@ flowchart TD
 
     DETAIL -->|編集| EDIT
     EDIT -->|詳細に戻る| DETAIL
-    EDIT -->|更新：POST /pokemon/update/:number| LIST
+    EDIT -->|更新：
+    POST /pokemon/update/:number| LIST
 
-    DETAIL -->|削除：GET /pokemon/delete/:number| LIST
+    DETAIL -->|削除：
+    GET /pokemon/delete/:number| LIST
 ```
 
 なお，`:number` は配列 `pokemon` の添字を表す．
@@ -304,6 +262,24 @@ flowchart TD
 これらの操作によるページ遷移は，
 京葉線システムを模倣するものとする．
 
+## HTTPメソッドとリソース名一覧
+
+リソース名の基本部分を `/pokemon` とする．
+
+| HTTPメソッド | リソース名 | 処理内容 |
+|---|---|---|
+| GET | `/pokemon` | 育成論の一覧表示 |
+| GET | `/pokemon/:number` | 育成論の詳細表示 |
+| GET | `/pokemon/create` | 新規登録画面の表示 |
+| POST | `/pokemon` | 育成論の追加 |
+| GET | `/pokemon/edit/:number` | 編集画面の表示 |
+| POST | `/pokemon/update/:number` | 育成論の更新 |
+| GET | `/pokemon/delete/:number` | 育成論の削除 |
+
+なお，`:number` は配列 `pokemon` の添字を表す．
+IDや全国図鑑番号とは異なる．
+
+
 ## リソース名ごとの機能の詳細
 
 ### 一覧表示
@@ -314,17 +290,13 @@ flowchart TD
 - 処理内容：
     - 配列 `pokemon` に格納されているデータを取得する．
     - 取得したデータをEJSに渡す．
-    - ID，画像，全国図鑑番号，ポケモン名，
-      育成論名及びタイプを表形式で表示する．
+    - ID，全国図鑑番号，ポケモン名，及びタイプを表形式で表示する．
     - ポケモン名に詳細表示ページへのリンクを設定する．
     - 新規登録ページ及びトップページへのリンクを設ける．
 - 出力内容・遷移先：一覧表示ページ
 - 使用するファイル：
     - `app5.js`
     - `views/pokemon.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2`
-    - `views/keiyo2.ejs`
 
 
 ### 詳細表示
@@ -337,16 +309,12 @@ flowchart TD
     - 配列 `pokemon` から指定された育成論を取得する．
     - 取得したデータをEJSに渡す．
     - 選択された育成論の全データ項目を表示する．
-    - 基本情報，努力値，技構成及び育成方針・備考を
-      分けて表示する．
+    - 基本情報，能力値，技構成を分けて表示する．
     - 編集，削除及び一覧表示ページへのリンクを設ける．
 - 出力内容・遷移先：詳細表示ページ
 - 使用するファイル：
     - `app5.js`
     - `views/pokemon_detail.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/:number`
-    - `views/keiyo2_detail.ejs`
 
 
 ### 新規登録画面の表示
@@ -364,9 +332,6 @@ flowchart TD
 - 使用するファイル：
     - `app5.js`
     - `public/pokemon_new.html`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/create`
-    - `public/keiyo2_new.html`
 
 
 ### データ追加
@@ -387,10 +352,7 @@ flowchart TD
     - `app5.js`
     - `public/pokemon_new.html`
     - `views/pokemon.ejs`
-- 京葉線システムの模倣元：
-    - `POST /keiyo2`
-    - `public/keiyo2_new.html`
-    - `views/keiyo2.ejs`
+
 
 
 ### 編集画面の表示
@@ -403,7 +365,7 @@ flowchart TD
     - 配列 `pokemon` から編集対象の育成論を取得する．
     - 取得したデータをEJSに渡す．
     - IDを変更できない項目として表示する．
-    - IDを除く20項目の入力欄に現在のデータを表示する．
+    - IDを除く項目の入力欄に現在のデータを表示する．
     - 更新ボタン及び詳細表示ページへのリンクを設ける．
     - 更新ボタンが押された場合は，POSTメソッドを用いて
       入力データを `/pokemon/update/:number` に送信する．
@@ -411,9 +373,7 @@ flowchart TD
 - 使用するファイル：
     - `app5.js`
     - `views/pokemon_edit.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/edit/:number`
-    - `views/keiyo2_edit.ejs`
+
 
 
 ### データ更新
@@ -422,7 +382,7 @@ flowchart TD
 - リソース名：`/pokemon/update/:number`
 - 入力データ：
     - 配列の添字 `number`
-    - 編集ページで入力された20項目のデータ
+    - 編集ページで入力されたのデータ
 - 処理内容：
     - URLから `number` を取得する．
     - `req.body` を用いて入力データを取得する．
@@ -435,10 +395,7 @@ flowchart TD
     - `app5.js`
     - `views/pokemon_edit.ejs`
     - `views/pokemon.ejs`
-- 京葉線システムの模倣元：
-    - `POST /keiyo2/update/:number`
-    - `views/keiyo2_edit.ejs`
-    - `views/keiyo2.ejs`
+
 
 
 ### データ削除
@@ -457,7 +414,3 @@ flowchart TD
     - `app5.js`
     - `views/pokemon_detail.ejs`
     - `views/pokemon.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/delete/:number`
-    - `views/keiyo2_detail.ejs`
-    - `views/keiyo2.ejs`

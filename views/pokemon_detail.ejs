@@ -10,22 +10,21 @@
 
   <h3>基本情報</h3>
 
-  <table>
+   <table border="1">
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>全国図鑑番号</td><td><%= data.dexNumber %></td></tr>
     <tr><td>ポケモン名</td><td><%= data.name %></td></tr>
-    <tr><td>育成論名</td><td><%= data.build %></td></tr>
     <tr><td>タイプ1</td><td><%= data.type1 %></td></tr>
     <tr><td>タイプ2</td><td><%= data.type2 %></td></tr>
     <tr><td>特性</td><td><%= data.ability %></td></tr>
-    <tr><td>性格</td><td><%= data.nature %></td></tr>
     <tr><td>持ち物</td><td><%= data.item %></td></tr>
+    <tr><td>性格</td><td><%= data.nature %></td></tr>
   </table>
 
   <h3>能力値</h3>
 
-  <table>
+  <table border="1">
     <tr>
       <th>能力</th>
       <th>実数値</th>
@@ -118,8 +117,8 @@
 
   <h3>技構成</h3>
 
-  <table>
-    <tr><th>項目</th><th>データ</th></tr>
+   <table border="1">
+    <tr><th></th><th>技</th></tr>
     <tr><td>技1</td><td><%= data.move1 %></td></tr>
     <tr><td>技2</td><td><%= data.move2 %></td></tr>
     <tr><td>技3</td><td><%= data.move3 %></td></tr>

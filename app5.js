@@ -245,7 +245,6 @@ let pokemon = [
   {
     id: 1,
     name: "ゲンガー",
-    build: " ",
 
     type1: "ゴースト",
     type2: "どく",
@@ -276,18 +275,15 @@ let pokemon = [
     dexNumber: 94,
 
     item: "ゲンガナイト",
-
-    image: " ",
   },
 
   {
     id: 2,
     name: "グライオン",
-    build: " ",
 
     type1: "じめん",
     type2: "ひこう",
-    ability: "ぽいずんひーる",
+    ability: "ポイズンヒール",
 
     nature: "わんぱく",
     upStat: "defensePoint",
@@ -314,14 +310,11 @@ let pokemon = [
     dexNumber: 472,
 
     item: "どくどくだま",
-
-    image: " ",
   },
   
   {
     id: 3,
     name: "ヘイラッシャ",
-    build: " ",
 
     type1: "みず",
     type2: "-",
@@ -352,14 +345,11 @@ let pokemon = [
     dexNumber: 977,
 
     item: "たべのこし",
-
-    image: " ",
   }, 
 
   {
     id: 4,
     name: "ガブリアス",
-    build: " ",
 
     type1: "ドラゴン",
     type2: "じめん",
@@ -390,14 +380,11 @@ let pokemon = [
     dexNumber: 445,
 
     item: "オボンのみ",
-
-    image: " ",
   }, 
 
   {
     id: 5,
     name: "アシレーヌ",
-    build: " ",
 
     type1: "みず",
     type2: "フェアリー",
@@ -428,14 +415,11 @@ let pokemon = [
     dexNumber: 730,
 
     item: "とつげきチョッキ",
-
-    image: " ",
   }, 
 
   {
     id: 6,
     name: "ルカリオ",
-    build: " ",
 
     type1: "かくとう",
     type2: "はがね",
@@ -466,8 +450,6 @@ let pokemon = [
     dexNumber: 448,
 
     item: "ルカリオナイトZ",
-
-    image: " ",
   }, 
 
 ];
