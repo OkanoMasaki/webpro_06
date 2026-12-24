@@ -659,4 +659,12 @@ app.get("/setlist", (req, res) => {
   res.render('setlist', {data: setlist});
 });
 
+// Read
+app.get("/setlist/:number", (req, res) => {
+  const number = req.params.number;
+  const detail =  setlist[number];
+  res.render('setlist_detail', {id: number, data: detail});
+});
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

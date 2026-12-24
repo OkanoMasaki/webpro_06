@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <title><%= data.name %></title>
 </head>
 <body>
 
   <h2><%= data.name %>の詳細</h2>
-
   <h3>基本情報</h3>
 
    <table border="1">
@@ -124,10 +123,9 @@
     <tr><td>技3</td><td><%= data.move3 %></td></tr>
     <tr><td>技4</td><td><%= data.move4 %></td></tr>
   </table>
-
+</form>
   <a href="/pokemon/edit/<%= id %>">編集</a>
   <a href="/pokemon/delete/<%= id %>">削除</a>
   <a href="/pokemon">一覧に戻る</a>
-
 </body>
 </html>
