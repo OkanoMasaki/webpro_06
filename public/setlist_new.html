@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>セットリストを追加する</title>
+</head>
+<body>
+    <h2>セットリストを追加する</h2>
+
+    <form action="/setlist" method="post">
+
+        <label for="title">曲名</label>
+        <input type="text" name="name" id="name" required>
+        <br>
+
+        <label for="artist">アーティスト名</label>
+        <input type="text" name="artist" id="artist">
+        <br>
+
+        <label for="date">リリース日</label>
+        <input type="text" name="date" id="date" required>
+        <br>
+
+        <label for="duration">演奏時間</label>
+        <input type="text" name="duration" id="duration" required>
+        <br>
+
+        <label for="status">練習状況</label>
+        <input type="text" name="label" id="label" required>
+        <br>
+
+        <label for="instruments">楽器構成</label>
+        <input type="text" name="instruments" id="instruments" required>
+        <br>
+
+        <input type="submit" value="登録">
+
+    </form>
+
+    <a href="/setlist">一覧に戻る</a>
+</body>
+</html>

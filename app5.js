@@ -474,16 +474,12 @@ app.get("/pokemon/:number", (req, res) => {
 app.post("/pokemon", (req, res) => {
   const id = pokemon.length + 1;
   const name = req.body.name;
-  const build = req.body.build;
-
   const type1 = req.body.type1;
   const type2 = req.body.type2;
   const ability = req.body.ability;
-
+  const item = req.body.item;
   const nature = req.body.nature;
-  const upStat = req.body.upStat;
-  const downStat = req.body.downStat;
-
+  
   const hp = Number(req.body.hp);
   const attack = Number(req.body.attack);
   const defense = Number(req.body.defense);
@@ -498,15 +494,14 @@ app.post("/pokemon", (req, res) => {
   const spDefensePoint = Number(req.body.spDefensePoint);
   const speedPoint = Number(req.body.speedPoint);
 
+  const upStat = req.body.upStat;
+  const downStat = req.body.downStat;
+
   const move1 = req.body.move1;
   const move2 = req.body.move2;
   const move3 = req.body.move3;
   const move4 = req.body.move4;
   const dexNumber = Number(req.body.dexNumber);
-
-  const item = req.body.item;
-
-  const image = req.body.image;
 
   pokemon.push({
     id: id,
@@ -610,7 +605,7 @@ let setlist = [
      date: "2021/11/17",
      duration: "3:49",
      status: "演奏可能",
-     instruments: "Vo $ Key, Gt, Ba, Dr"
+     instruments: "Vo & Key, Gt, Ba, Dr"
   },
 
   {
@@ -640,7 +635,7 @@ let setlist = [
      date: "2015/05/27",
      duration: "3:42",
      status: "未練習",
-     instruments: "Vo $ Key, Gt, Ba, Dr"
+     instruments: "Vo & Key, Gt, Ba, Dr"
   },
 
   {
@@ -659,11 +654,40 @@ app.get("/setlist", (req, res) => {
   res.render('setlist', {data: setlist});
 });
 
+// Create
+app.get("/setlist/create", (req, res) => {
+  res.redirect('/public/setlist_new.html');
+});
+
 // Read
 app.get("/setlist/:number", (req, res) => {
   const number = req.params.number;
   const detail =  setlist[number];
   res.render('setlist_detail', {id: number, data: detail});
+});
+
+// Create
+app.post("/setlist", (req, res) => {
+  const id = setlist.length + 1;
+  const title = req.body.title;
+  const artist = req.body.artist;
+  const date = req.body.date;
+  const duration = req.body.duration;
+  const status = req.body.status;
+  const instruments = req.body.instruments;
+  
+  setlist.push({
+    id: id,
+    title: title,
+    artist: artist,
+    date: date,
+    duration: duration,
+    status: status,
+    instruments: instruments,
+  });
+
+  console.log(setlist);
+  res.render('setlist', {data: setlist});
 });
 
 
