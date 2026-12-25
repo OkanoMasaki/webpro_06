@@ -213,14 +213,12 @@ let pokemon = [
 
 ```mermaid
 flowchart TD
-    TOP["トップページ"]
+
     LIST["一覧表示ページ<br/>GET /pokemon"]
     DETAIL["詳細表示ページ<br/>GET /pokemon/:number"]
     NEW["新規登録ページ<br/>GET /pokemon/create"]
     EDIT["編集ページ<br/>GET /pokemon/edit/:number"]
 
-    TOP -->|ポケモン育成論を選択| LIST
-    LIST -->|トップページに戻る| TOP
 
     LIST -->|ポケモン名をクリック| DETAIL
     DETAIL -->|一覧に戻る| LIST
