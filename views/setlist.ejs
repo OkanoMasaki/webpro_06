@@ -15,8 +15,8 @@
       <% let number = 0 %>
       <% for( let row of data ) { %>
         <tr><td><%= row.id %></td>
-        <td><%= row.title %></td>
-        <td><a href="/setlist/<%= number %>"><%= row.artist %></a></td></tr>
+        <td><a href="/setlist/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.artist %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>

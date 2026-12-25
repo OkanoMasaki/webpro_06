@@ -716,7 +716,7 @@ app.get("/setlist/delete/:number", (req, res) => {
   res.redirect('/setlist');
 });
 
-//===================システム② 声優データベース============================//
+//===================システム③ 声優データベース============================//
 
 //初期データ
 let voiceactor = [
@@ -833,5 +833,34 @@ app.post("/voiceactor", (req, res) => {
   res.render('voiceactor', {data: voiceactor});
 });
 
+// Edit
+app.get("/voiceactor/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = voiceactor[number];
+  res.render('voiceactor_edit', {id: number, data: detail});
+});
+
+// Update
+app.post("/voiceactor/update/:number", (req, res) => {
+  voiceactor[req.params.number].name = req.body.name;
+  voiceactor[req.params.number].birthday = req.body.birthday;
+  voiceactor[req.params.number].birthplace = req.body.birthplace;
+  voiceactor[req.params.number].agency = req.body.agency;
+  voiceactor[req.params.number].debutYear = req.body.debutYear;
+  voiceactor[req.params.number].work1 = req.body.work1;
+  voiceactor[req.params.number].character1 = req.body.character1;
+  voiceactor[req.params.number].work2 = req.body.work2;
+  voiceactor[req.params.number].character2 = req.body.character2;
+
+
+  console.log(voiceactor);
+  res.redirect('/voiceactor');
+});
+
+// Delete
+app.get("/voiceactor/delete/:number", (req, res) => {
+  voiceactor.splice(req.params.number, 1);
+  res.redirect('/voiceactor');
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
