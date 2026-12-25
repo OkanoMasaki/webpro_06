@@ -243,16 +243,14 @@ app.get("/music_add", (req, res) => {
 let pokemon = [
   {
     id: 1,
+    dexNumber: 94,
     name: "ゲンガー",
-
     type1: "ゴースト",
     type2: "どく",
     ability: "のろわれボディ",
-
+    item: "ゲンガナイト",
     nature: "おくびょう",
-    upStat: "speedPoint",
-    downStat: "attackPoint",
-
+    
     hp: 159,
     attack: 76,
     defense: 80,
@@ -271,22 +269,17 @@ let pokemon = [
     move2: "ヘドロウェーブ",
     move3: "おにび",
     move4: "いたみわけ",
-    dexNumber: 94,
-
-    item: "ゲンガナイト",
   },
 
   {
     id: 2,
+    dexNumber: 472,
     name: "グライオン",
-
     type1: "じめん",
     type2: "ひこう",
     ability: "ポイズンヒール",
-
+    item: "どくどくだま",
     nature: "わんぱく",
-    upStat: "defensePoint",
-    downStat: "spAttackPoint",
 
     hp: 179,
     attack: 115,
@@ -306,22 +299,17 @@ let pokemon = [
     move2: "とんぼがえり",
     move3: "まもる",
     move4: "どくどく",
-    dexNumber: 472,
-
-    item: "どくどくだま",
   },
   
   {
     id: 3,
+    dexNumber: 977,
     name: "ヘイラッシャ",
-
     type1: "みず",
-    type2: "-",
+    type2: " ",
     ability: "てんねん",
-
+    item: "たべのこし",
     nature: "わんぱく",
-    upStat: "defensePoint",
-    downStat: "spAttackPoint",
 
     hp: 257,
     attack: 120,
@@ -341,23 +329,18 @@ let pokemon = [
     move2: "まもる",
     move3: "のろい",
     move4: "ねむる",
-    dexNumber: 977,
-
-    item: "たべのこし",
   }, 
 
   {
     id: 4,
+    dexNumber: 445,
     name: "ガブリアス",
-
     type1: "ドラゴン",
     type2: "じめん",
     ability: "さめはだ",
-
+    item: "オボンのみ",
     nature: "しんちょう",
-    upStat: "spDefensePoint",
-    downStat: "spAttackPoint",
-
+   
     hp: 215,
     attack: 150,
     defense: 147,
@@ -376,23 +359,18 @@ let pokemon = [
     move2: "ドラゴンテール",
     move3: "ステルスロック",
     move4: "まきびし",
-    dexNumber: 445,
-
-    item: "オボンのみ",
   }, 
 
   {
     id: 5,
+    dexNumber: 730,
     name: "アシレーヌ",
-
     type1: "みず",
     type2: "フェアリー",
     ability: "げきりゅう",
-
+    item: "とつげきチョッキ",
     nature: "ずぶとい",
-    upStat: "defensePoint",
-    downStat: "spAttackPoint",
-
+  
     hp: 187,
     attack: 84,
     defense: 138,
@@ -411,22 +389,17 @@ let pokemon = [
     move2: "ムーンフォース",
     move3: "クイックターン",
     move4: "アクアジェット",
-    dexNumber: 730,
-
-    item: "とつげきチョッキ",
   }, 
 
   {
     id: 6,
+    dexNumber: 448,
     name: "ルカリオ",
-
     type1: "かくとう",
     type2: "はがね",
     ability: "せいしんりょく",
-
+    item: "ルカリオナイトZ",
     nature: "ひかえめ",
-    upStat: "spAttackPoint",
-    downStat: "attackPoint",
 
     hp: 171,
     attack: 117,
@@ -446,9 +419,6 @@ let pokemon = [
     move2: "てっていこうせん",
     move3: "あくのはどう",
     move4: "しんくうは",
-    dexNumber: 448,
-
-    item: "ルカリオナイトZ",
   }, 
 
 ];
@@ -473,6 +443,7 @@ app.get("/pokemon/:number", (req, res) => {
 // Create
 app.post("/pokemon", (req, res) => {
   const id = pokemon.length + 1;
+  const dexNumber = Number(req.body.dexNumber);
   const name = req.body.name;
   const type1 = req.body.type1;
   const type2 = req.body.type2;
@@ -494,14 +465,11 @@ app.post("/pokemon", (req, res) => {
   const spDefensePoint = Number(req.body.spDefensePoint);
   const speedPoint = Number(req.body.speedPoint);
 
-  const upStat = req.body.upStat;
-  const downStat = req.body.downStat;
-
   const move1 = req.body.move1;
   const move2 = req.body.move2;
   const move3 = req.body.move3;
   const move4 = req.body.move4;
-  const dexNumber = Number(req.body.dexNumber);
+ 
 
   pokemon.push({
     id: id,
@@ -527,9 +495,6 @@ app.post("/pokemon", (req, res) => {
     spDefensePoint: spDefensePoint,
     speedPoint: speedPoint,
 
-    upStat: upStat,
-    downStat: downStat,
-
     move1: move1,
     move2: move2,
     move3: move3,
@@ -549,17 +514,14 @@ app.get("/pokemon/edit/:number", (req, res) => {
 
 // Update
 app.post("/pokemon/update/:number", (req, res) => {
+  pokemon[req.params.number].dexNumber = Number(req.body.dexNumber);
   pokemon[req.params.number].name = req.body.name;
-  pokemon[req.params.number].build = req.body.build;
-
   pokemon[req.params.number].type1 = req.body.type1;
   pokemon[req.params.number].type2 = req.body.type2;
   pokemon[req.params.number].ability = req.body.ability;
-
+  pokemon[req.params.number].item = req.body.item;
   pokemon[req.params.number].nature = req.body.nature;
-  pokemon[req.params.number].upStat = req.body.upStat;
-  pokemon[req.params.number].downStat = req.body.downStat;
-
+  
   pokemon[req.params.number].hp = Number(req.body.hp);
   pokemon[req.params.number].attack = Number(req.body.attack);
   pokemon[req.params.number].defense = Number(req.body.defense);
@@ -578,12 +540,7 @@ app.post("/pokemon/update/:number", (req, res) => {
   pokemon[req.params.number].move2 = req.body.move2;
   pokemon[req.params.number].move3 = req.body.move3;
   pokemon[req.params.number].move4 = req.body.move4;
-  pokemon[req.params.number].dexNumber = Number(req.body.dexNumber);
-
-  pokemon[req.params.number].item = req.body.item;
-
-  pokemon[req.params.number].image = req.body.image;
-
+ 
   console.log(pokemon);
   res.redirect('/pokemon');
 });

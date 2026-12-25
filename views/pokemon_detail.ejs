@@ -5,10 +5,9 @@
   <title><%= data.name %></title>
 </head>
 <body>
-
   <h2><%= data.name %>の詳細</h2>
-  <h3>基本情報</h3>
 
+  <h3>基本情報</h3>
    <table border="1">
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
@@ -22,100 +21,17 @@
   </table>
 
   <h3>能力値</h3>
-
   <table border="1">
-    <tr>
-      <th>能力</th>
-      <th>実数値</th>
-      <th>能力ポイント</th>
-      <th>性格補正</th>
-    </tr>
-
-    <tr>
-      <td>HP</td>
-      <td><%= data.hp %></td>
-      <td><%= data.hpPoint %></td>
-      <td>-</td>
-    </tr>
-
-    <tr>
-      <td>こうげき</td>
-      <td><%= data.attack %></td>
-      <td><%= data.attackPoint %></td>
-      <td>
-        <% if(data.upStat == "attackPoint") { %>
-          上昇
-        <% } else if(data.downStat == "attackPoint") { %>
-          下降
-        <% } else { %>
-          -
-        <% } %>
-      </td>
-    </tr>
-
-    <tr>
-      <td>ぼうぎょ</td>
-      <td><%= data.defense %></td>
-      <td><%= data.defensePoint %></td>
-      <td>
-        <% if(data.upStat == "defensePoint") { %>
-          上昇
-        <% } else if(data.downStat == "defensePoint") { %>
-          下降
-        <% } else { %>
-          -
-        <% } %>
-      </td>
-    </tr>
-
-    <tr>
-      <td>とくこう</td>
-      <td><%= data.spAttack %></td>
-      <td><%= data.spAttackPoint %></td>
-      <td>
-        <% if(data.upStat == "spAttackPoint") { %>
-          上昇
-        <% } else if(data.downStat == "spAttackPoint") { %>
-          下降
-        <% } else { %>
-          -
-        <% } %>
-      </td>
-    </tr>
-
-    <tr>
-      <td>とくぼう</td>
-      <td><%= data.spDefense %></td>
-      <td><%= data.spDefensePoint %></td>
-      <td>
-        <% if(data.upStat == "spDefensePoint") { %>
-          上昇
-        <% } else if(data.downStat == "spDefensePoint") { %>
-          下降
-        <% } else { %>
-          -
-        <% } %>
-      </td>
-    </tr>
-
-    <tr>
-      <td>すばやさ</td>
-      <td><%= data.speed %></td>
-      <td><%= data.speedPoint %></td>
-      <td>
-        <% if(data.upStat == "speedPoint") { %>
-          上昇
-        <% } else if(data.downStat == "speedPoint") { %>
-          下降
-        <% } else { %>
-          -
-        <% } %>
-      </td>
-    </tr>
+    <tr><th>能力</th><th>実数値</th><th>能力ポイント</th></tr>
+    <tr><td>HP</td><td><%= data.hp %></td><td><%= data.hpPoint %></td></tr>
+    <tr><td>こうげき</td><td><%= data.attack %></td><td><%= data.attackPoint %></td></tr>
+    <tr><td>ぼうぎょ</td><td><%= data.defense %></td><td><%= data.defensePoint %></td></tr>
+    <tr><td>とくこう</td><td><%= data.spAttack %></td><td><%= data.spAttackPoint %></td></tr>
+    <tr><td>とくぼう</td><td><%= data.spDefense %></td><td><%= data.spDefensePoint %></td></tr>
+    <tr><td>すばやさ</td><td><%= data.speed %></td><td><%= data.speedPoint %></td></tr>
   </table>
 
   <h3>技構成</h3>
-
    <table border="1">
     <tr><th></th><th>技</th></tr>
     <tr><td>技1</td><td><%= data.move1 %></td></tr>
@@ -123,7 +39,6 @@
     <tr><td>技3</td><td><%= data.move3 %></td></tr>
     <tr><td>技4</td><td><%= data.move4 %></td></tr>
   </table>
-</form>
   <a href="/pokemon/edit/<%= id %>">編集</a>
   <a href="/pokemon/delete/<%= id %>">削除</a>
   <a href="/pokemon">一覧に戻る</a>
