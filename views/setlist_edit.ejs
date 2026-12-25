@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/setlist/update/<%= data.id - 1 %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>曲名</td><td><input type="text" name="title" value="<%= data.title %>"></td></tr>
+      <tr><td>アーティスト名</td><td><input type="artist" name="artist" value="<%= data.artist %>"></td></tr>
+      <tr><td>リリース日</td><td><input type="text" name="date" value="<%= data.date %>"></td></tr>
+      <tr><td>演奏時間</td><td><input type="text" name="duration" value="<%= data.duration %>"></td></tr>
+      <tr><td>練習状況</td><td><input type="status" name="status" value="<%= data.status %>"></td></tr>
+      <tr><td>楽器構成</td><td><input type="instruments" name="instruments" value="<%= data.instruments %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/setlist/<%= id %>">詳細に戻る</a>
+</body>
+</html>

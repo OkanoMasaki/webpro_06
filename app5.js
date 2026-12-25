@@ -690,5 +690,25 @@ app.post("/setlist", (req, res) => {
   res.render('setlist', {data: setlist});
 });
 
+// Edit
+app.get("/setlist/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = setlist[number];
+  res.render('setlist_edit', {id: number, data: detail});
+});
+
+// Update
+app.post("/setlist/update/:number", (req, res) => {
+  setlist[req.params.number].name = req.body.title;
+  setlist[req.params.number].artist = req.body.artist;
+  setlist[req.params.number].date = req.body.date;
+  setlist[req.params.number].duration = req.body.duration;
+  setlist[req.params.number].status = req.body.status;
+  setlist[req.params.number].instruments = req.body.instruments;
+
+  console.log(setlist);
+  res.redirect('/setlist');
+});
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
