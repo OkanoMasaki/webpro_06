@@ -4,15 +4,9 @@
 
 ### システムの目的
 
-本システムは，声優の基本情報及び出演作品に関する
-情報を登録・管理することを目的とする．
-氏名，生年月日，出身地，所属事務所，活動開始年，
-代表作品及び担当キャラクターなどの情報を管理することで，
-利用者が声優に関する情報を容易に確認できるようにする．
-
-また，声優の基本情報と代表作品・担当キャラクターを
-まとめて表示することで，声優と出演作品との関係を
-把握できるようにする．
+本システムは，声優の基本情報及び出演作品に関する情報を登録・管理することを目的とする．
+氏名，生年月日，出身地，所属事務所，活動開始年，代表作品及び担当キャラクターなどの情報を管理することで，利用者が声優に関する情報を容易に確認できるようにする．
+また，声優の基本情報と代表作品・担当キャラクターをまとめて表示することで，声優と出演作品との関係を把握できるようにする．
 
 
 ### 基本機能
@@ -27,73 +21,20 @@
 | データ編集 | 登録済みの声優情報を変更する． |
 | データ削除 | 不要となった声優の情報を削除する． |
 
-また，情報の視認性を向上させるため，
-以下の表示を行う．
-
-- 声優の画像の表示
-- 基本情報と代表作品・担当キャラクターの分類表示
-- 代表作品と担当キャラクターの対応関係の表形式での表示
-
-代表作品と担当キャラクターについては，
-1人につき最大3組の情報を管理する．
-
 
 ### 開発方針
 
-本システムは，授業内で作成した京葉線システムを
-模倣して開発する．
-開発にはNode.js，Express，EJS，JavaScript，
-HTML及びCSSを使用する．
+開発にはNode.js，Express，EJS，JavaScript，HTML及びCSSを使用する．
+データはJavaScriptの変数内に記録する．
+HTTPメソッド，リソース名の命名規則及びページ遷移については，ポケモン育成論及びバンドセットリストとの統一を図る．
 
-データはJavaScriptの変数内に記録し，
-データベース及びREST APIは使用しない．
-
-HTTPメソッド，リソース名の命名規則及び
-ページ遷移については，京葉線システムを模倣するとともに，
-ポケモン育成論及びバンドセットリストとの統一を図る．
-
-また，CSS及び画像を活用することで，
-情報の視認性を向上させる．
-基本情報と代表作品・担当キャラクターを分けて表示し，
-利用者が必要な情報を容易に確認できるようにする．
-
-プログラムの実装には，原則として授業内で使用した
-技術を用いるものとする．
-
-## HTTPメソッドとリソース名一覧
-
-本システムでは，京葉線システムのHTTPメソッドと
-リソース名の構造を模倣する．
-リソース名の基本部分を `/voiceactor` とする．
-
-| HTTPメソッド | リソース名 | 処理内容 |
-|---|---|---|
-| GET | `/voiceactor` | 声優の一覧表示 |
-| GET | `/voiceactor/:number` | 声優の詳細表示 |
-| GET | `/voiceactor/create` | 新規登録画面の表示 |
-| POST | `/voiceactor` | 声優の追加 |
-| GET | `/voiceactor/edit/:number` | 編集画面の表示 |
-| POST | `/voiceactor/update/:number` | 声優情報の更新 |
-| GET | `/voiceactor/delete/:number` | 声優の削除 |
-
-なお，`:number` は配列 `voiceactor` の添字を表す．
-IDとは異なる．
-                              
-
+                            
 ## データ構造
 
 ### データの管理方法
 
-本システムでは，京葉線システムを模倣し，
-JavaScriptの配列 `voiceactor` を用いてデータを管理する．
-配列の各要素は1人分の声優の情報を保持する
-オブジェクトとする．
-
-代表作品と担当キャラクターは対応する組として管理し，
-1人につき最大3組の情報を記録する．
-
-データベースは使用せず，
-データはJavaScriptの変数内に記録する．
+本システムでは，JavaScriptの配列 `voiceactor` を用いてデータを管理する．
+配列の各要素は1人分の声優の情報を保持するオブジェクトとする．
 
 
 ### データ項目
@@ -111,11 +52,7 @@ JavaScriptの配列 `voiceactor` を用いてデータを管理する．
 | 代表作品1 | work1 | String | 作品A |
 | 担当キャラクター1 | character1 | String | キャラクターA |
 | 代表作品2 | work2 | String | 作品B |
-| 担当キャラクター2 | character2 | String | キャラクターB |
-| 代表作品3 | work3 | String | 作品C |
-| 担当キャラクター3 | character3 | String | キャラクターC |
-| 備考 | memo | String | 主にアニメ作品で活動している． |
-| 画像ファイル名 | image | String | sample.png |
+| 担当キャラクター2 | character2 | String | キャラクターB|
 
 生年月日は文字列として管理する．
 
@@ -124,9 +61,6 @@ JavaScriptの配列 `voiceactor` を用いてデータを管理する．
 該当する代表作品や担当キャラクターがない場合は，
 空文字列を記録する．
 
-画像については，画像ファイルそのものではなく，
-画像ファイル名を記録する．
-画像ファイルは `public/images/voiceactor/` に配置する．
 
 
 ### データの記述例
@@ -148,10 +82,6 @@ let voiceactor = [
         character1: "キャラクターA",
         work2: "作品B",
         character2: "キャラクターB",
-        work3: "作品C",
-        character3: "キャラクターC",
-        memo: "主にアニメ作品で活動している．",
-        image: "sample.png"
     }
 ];
 ```
@@ -170,14 +100,12 @@ let voiceactor = [
 - 京葉線システムの模倣元：`views/keiyo2.ejs`
 - 表示内容：
     - ID
-    - 画像
     - 氏名
     - 読み仮名
     - 所属事務所
 - 使用できる操作：
     - 氏名をクリックして詳細表示ページに移動する．
     - 新規登録ページに移動する．
-    - トップページに戻る．
 
 登録されている声優の情報を表形式で表示する．
 また，声優の画像を表示することで，
@@ -278,15 +206,11 @@ IDは表示のみとし，編集対象には含めない．
 
 ```mermaid
 flowchart TD
-    TOP["トップページ"]
     LIST["一覧表示ページ<br/>GET /voiceactor"]
     DETAIL["詳細表示ページ<br/>GET /voiceactor/:number"]
     NEW["新規登録ページ<br/>GET /voiceactor/create"]
     EDIT["編集ページ<br/>GET /voiceactor/edit/:number"]
-
-    TOP -->|声優データベースを選択| LIST
-    LIST -->|トップページに戻る| TOP
-
+   
     LIST -->|氏名をクリック| DETAIL
     DETAIL -->|一覧に戻る| LIST
 
@@ -325,6 +249,25 @@ flowchart TD
 京葉線システムを模倣するとともに，
 他のシステムとの統一を図る．
 
+## HTTPメソッドとリソース名一覧
+
+本システムでは，京葉線システムのHTTPメソッドと
+リソース名の構造を模倣する．
+リソース名の基本部分を `/voiceactor` とする．
+
+| HTTPメソッド | リソース名 | 処理内容 |
+|---|---|---|
+| GET | `/voiceactor` | 声優の一覧表示 |
+| GET | `/voiceactor/:number` | 声優の詳細表示 |
+| GET | `/voiceactor/create` | 新規登録画面の表示 |
+| POST | `/voiceactor` | 声優の追加 |
+| GET | `/voiceactor/edit/:number` | 編集画面の表示 |
+| POST | `/voiceactor/update/:number` | 声優情報の更新 |
+| GET | `/voiceactor/delete/:number` | 声優の削除 |
+
+なお，`:number` は配列 `voiceactor` の添字を表す．
+IDとは異なる．
+
 ## リソース名ごとの機能の詳細
 
 ### 一覧表示
@@ -342,9 +285,7 @@ flowchart TD
 - 使用するファイル：
     - `app5.js`
     - `views/voiceactor.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2`
-    - `views/keiyo2.ejs`
+
 
 
 ### 詳細表示
@@ -366,9 +307,6 @@ flowchart TD
 - 使用するファイル：
     - `app5.js`
     - `views/voiceactor_detail.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/:number`
-    - `views/keiyo2_detail.ejs`
 
 
 ### 新規登録画面の表示
@@ -387,9 +325,7 @@ flowchart TD
 - 使用するファイル：
     - `app5.js`
     - `public/voiceactor_new.html`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/create`
-    - `public/keiyo2_new.html`
+
 
 
 ### データ追加
@@ -426,10 +362,6 @@ flowchart TD
     - `app5.js`
     - `public/voiceactor_new.html`
     - `views/voiceactor.ejs`
-- 京葉線システムの模倣元：
-    - `POST /keiyo2`
-    - `public/keiyo2_new.html`
-    - `views/keiyo2.ejs`
 
 
 ### 編集画面の表示
@@ -451,9 +383,7 @@ flowchart TD
 - 使用するファイル：
     - `app5.js`
     - `views/voiceactor_edit.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/edit/:number`
-    - `views/keiyo2_edit.ejs`
+
 
 
 ### データ更新
@@ -477,10 +407,7 @@ flowchart TD
     - `app5.js`
     - `views/voiceactor_edit.ejs`
     - `views/voiceactor.ejs`
-- 京葉線システムの模倣元：
-    - `POST /keiyo2/update/:number`
-    - `views/keiyo2_edit.ejs`
-    - `views/keiyo2.ejs`
+
 
 
 ### データ削除
@@ -499,7 +426,3 @@ flowchart TD
     - `app5.js`
     - `views/voiceactor_detail.ejs`
     - `views/voiceactor.ejs`
-- 京葉線システムの模倣元：
-    - `GET /keiyo2/delete/:number`
-    - `views/keiyo2_detail.ejs`
-    - `views/keiyo2.ejs`

@@ -716,5 +716,86 @@ app.get("/setlist/delete/:number", (req, res) => {
   res.redirect('/setlist');
 });
 
+//===================システム② 声優データベース============================//
+
+//初期データ
+let voiceactor = [
+    {
+        id: 1,
+        name: "花江夏樹",
+        kana: "はなえなつき",
+        gender: "男性",
+        birthday: "1991/6/26",
+        birthplace: "神奈川県",
+        agency: "アクロスエンタテインメント",
+        debutYear: "2011",
+        work1: "鬼滅の刃",
+        character1: "竈門炭治郎",
+        work2: "チェンソーマン",
+        character2: "ビーム",
+    },
+
+   {
+        id: 2,
+        name: "鬼頭明里",
+        kana: "きとうあかり",
+        gender: "女性",
+        birthday: "1994/10/16",
+        birthplace: "愛知県",
+        agency: "ラクーンドック",
+        debutYear: "2014",
+        work1: "鬼滅の刃",
+        character1: "竈門禰󠄀豆子",
+        work2: "アオのハコ",
+        character2: "蝶野雛",
+    },
+
+   {
+        id: 3,
+        name: "上田麗奈",
+        kana: "うえだれいな",
+        gender: "女性",
+        birthday: "1994/1/17",
+        birthplace: "富山県",
+        agency: "81プロデュース",
+        debutYear: "2016",
+        work1: "アオのハコ",
+        character1: "鹿野千夏",
+        work2: "チェンソーマン",
+        character2: "レぜ",
+    },
+
+   {
+        id: 4,
+        name: "石橋陽彩",
+        kana: "いしばしひいろ",
+        gender: "男性",
+        birthday: "2004/8/24",
+        birthplace: "千葉県",
+        agency: "エイベックス・ピクチャーズ",
+        debutYear: "2012",
+        work1: "リメンバー・ミー",
+        character1: "ミゲル",
+        work2: "どこよりも遠い場所にいる君へ",
+        character2: "月々瀬和希",
+    },
+
+   {
+        id: 5,
+        name: "永瀬アンナ",
+        kana: "ながせあんな",
+        gender: "女性",
+        birthday: "2005/3/31",
+        birthplace: "東京都",
+        agency: "81プロデュース",
+        debutYear: "2020",
+        work1: "呪術廻戦",
+        character1: "天内理子",
+        work2: "超かぐや姫！",
+        character2: "酒寄彩葉",
+    }
+];
+
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
