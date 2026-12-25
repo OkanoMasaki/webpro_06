@@ -1,0 +1,28 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>名前</td><td><%= data.name %></td></tr>
+    <tr><td>誕生日</td><td><%= data.birthday %></td></tr>
+    <tr><td>所属事務所</td><td><%= data.agency %></td></tr>
+    <tr>
+    <td>担当作品/キャラクター1</td>
+    <td><%= data.work1 %>/<%= data.character1 %></td>
+</tr>
+<tr>
+    <td>担当作品/キャラクター2</td>
+    <td><%= data.work2 %>/<%= data.character2 %></td>
+</tr>
+  </table>
+  <a href="/voiceactor/edit/<%= id %>">編集</a>
+  <a href="/voiceactor/delete/<%= id %>">削除</a>
+  <a href="/voiceactor">一覧に戻る</a>
+</body>
+</html>

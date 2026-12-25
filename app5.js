@@ -723,8 +723,6 @@ let voiceactor = [
     {
         id: 1,
         name: "花江夏樹",
-        kana: "はなえなつき",
-        gender: "男性",
         birthday: "1991/6/26",
         birthplace: "神奈川県",
         agency: "アクロスエンタテインメント",
@@ -738,8 +736,6 @@ let voiceactor = [
    {
         id: 2,
         name: "鬼頭明里",
-        kana: "きとうあかり",
-        gender: "女性",
         birthday: "1994/10/16",
         birthplace: "愛知県",
         agency: "ラクーンドック",
@@ -753,8 +749,6 @@ let voiceactor = [
    {
         id: 3,
         name: "上田麗奈",
-        kana: "うえだれいな",
-        gender: "女性",
         birthday: "1994/1/17",
         birthplace: "富山県",
         agency: "81プロデュース",
@@ -768,8 +762,6 @@ let voiceactor = [
    {
         id: 4,
         name: "石橋陽彩",
-        kana: "いしばしひいろ",
-        gender: "男性",
         birthday: "2004/8/24",
         birthplace: "千葉県",
         agency: "エイベックス・ピクチャーズ",
@@ -783,8 +775,6 @@ let voiceactor = [
    {
         id: 5,
         name: "永瀬アンナ",
-        kana: "ながせあんな",
-        gender: "女性",
         birthday: "2005/3/31",
         birthplace: "東京都",
         agency: "81プロデュース",
@@ -801,6 +791,12 @@ app.get("/voiceactor", (req, res) => {
   res.render('voiceactor', {data: voiceactor});
 });
 
+// Read
+app.get("/voiceactor/:number", (req, res) => {
+  const number = req.params.number;
+  const detail =  voiceactor[number];
+  res.render('voiceactor_detail', {id: number, data: detail});
+});
 
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
