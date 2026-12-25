@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>声優データベース</title>
+</head>
+<body>
+  <h2>声優データベース</h2>
+  <table border="1">
+    <tr>
+        <th>ID</th>
+        <th>名前</th>
+    </tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/voiceactor/<%= number %>"><%= row.name %></a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/setlist/create">追加</a>
+</body>
+</html>

@@ -796,6 +796,11 @@ let voiceactor = [
     }
 ];
 
+// 一覧
+app.get("/voiceactor", (req, res) => {
+  res.render('voiceactor', {data: voiceactor});
+});
+
 
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
