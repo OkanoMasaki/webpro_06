@@ -710,5 +710,11 @@ app.post("/setlist/update/:number", (req, res) => {
   res.redirect('/setlist');
 });
 
+// Delete
+app.get("/setlist/delete/:number", (req, res) => {
+  setlist.splice(req.params.number, 1);
+  res.redirect('/setlist');
+});
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
