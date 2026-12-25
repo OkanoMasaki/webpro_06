@@ -43,7 +43,6 @@ HTTPメソッド，リソース名の命名規則及びページ遷移につい�
 |---|---|---|---|
 | ID | id | Number | 1 |
 | 氏名 | name | String | 山田太郎 |
-| 読み仮名 | kana | String | やまだたろう |
 | 性別 | gender | String | 男性 |
 | 生年月日 | birthday | String | 2000-01-01 |
 | 出身地 | birthplace | String | 東京都 |
@@ -220,9 +219,11 @@ flowchart TD
 
     DETAIL -->|編集| EDIT
     EDIT -->|詳細に戻る| DETAIL
-    EDIT -->|更新：POST /voiceactor/update/:number| LIST
+    EDIT -->|更新：
+    POST /voiceactor/update/:number| LIST
 
-    DETAIL -->|削除：GET /voiceactor/delete/:number| LIST
+    DETAIL -->|削除：
+    GET /voiceactor/delete/:number| LIST
 ```
 
 なお，`:number` は配列 `voiceactor` の添字を表す．

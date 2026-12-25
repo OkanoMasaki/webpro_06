@@ -791,11 +791,46 @@ app.get("/voiceactor", (req, res) => {
   res.render('voiceactor', {data: voiceactor});
 });
 
+// Create
+app.get("/voiceactor/create", (req, res) => {
+  res.redirect('/public/voiceactor_new.html');
+});
+
 // Read
 app.get("/voiceactor/:number", (req, res) => {
   const number = req.params.number;
   const detail =  voiceactor[number];
   res.render('voiceactor_detail', {id: number, data: detail});
+});
+
+// Create
+app.post("/voiceactor", (req, res) => {
+  const id = voiceactor.length + 1;
+  const name = req.body.name;
+  const birthday = req.body.birthday;
+  const birthplace = req.body.birthplace;
+  const agency = req.body.agency;
+  const debutYear = req.body.debutYear;
+  const work1 = req.body. work1;
+  const character1 = req.body. character1;
+  const work2 = req.body. work2;
+  const character2 = req.body. character2;
+
+  voiceactor.push({
+    id: id,
+    name: name,
+    birthday: birthday,
+    birthplace: birthplace,
+    agency: agency,
+    debutYear: debutYear,
+    work1: work1,
+    character1: character1,
+    work2: work2,
+    character2: character2,
+  }),
+
+  console.log(voiceactor);
+  res.render('voiceactor', {data: voiceactor});
 });
 
 
