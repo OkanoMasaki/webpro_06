@@ -582,7 +582,7 @@ let setlist = [
      date: "2019/10/12",
      duration: "3:33",
      status: "練習中",
-     instruments: "Vo $ Gt, Gt, Ba, Dr"
+     instruments: "Vo & Gt, Gt, Ba, Dr"
   },
 
   {
@@ -656,7 +656,7 @@ app.get("/setlist/edit/:number", (req, res) => {
 
 // Update
 app.post("/setlist/update/:number", (req, res) => {
-  setlist[req.params.number].name = req.body.title;
+  setlist[req.params.number].title = req.body.title;
   setlist[req.params.number].artist = req.body.artist;
   setlist[req.params.number].date = req.body.date;
   setlist[req.params.number].duration = req.body.duration;

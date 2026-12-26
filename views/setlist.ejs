@@ -7,11 +7,7 @@
 <body>
   <h2>バンドセットリスト</h2>
   <table border="1">
-    <tr>
-        <th>ID</th>
-        <th>曲名</th>
-        <th>アーティスト名</th>
-    </tr>
+    <tr><th>ID</th><th>曲名</th><th>アーティスト名</th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
         <tr><td><%= row.id %></td>
@@ -20,6 +16,6 @@
         <% number += 1 %>
       <% } %>
   </table>
-  <a href="/setlist/create">セットリストを追加</a>
+  <a href="/setlist/create">楽曲を追加</a>
 </body>
 </html>

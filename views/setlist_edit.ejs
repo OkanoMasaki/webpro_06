@@ -6,9 +6,8 @@
 </head>
 <body>
   <h2><%= data.title %>の編集</h2>
-  <form action="/setlist/update/<%= data.id - 1 %>" method="POST">
+  <form action="/setlist/update/<%= id %>" method="POST">
     <table border="1">
-      <p>ID：<%= data.id %></p>
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>曲名</td><td><input type="text" name="title" value="<%= data.title %>"></td></tr>
       <tr><td>アーティスト名</td><td><input type="artist" name="artist" value="<%= data.artist %>"></td></tr>
