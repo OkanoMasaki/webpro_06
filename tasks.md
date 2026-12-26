@@ -121,7 +121,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] スクリーンショットの保存と整理 :computer:
   - [x] 概要 :writing_hand:
   - [x] 使用できる機能 :writing_hand:
-  - [] 起動画面 :writing_hand:
+  - [x] 起動画面 :writing_hand:
   - [x] 一覧表示 :writing_hand:
   - [x] 詳細表示 :writing_hand:
   - [x] データ追加 :writing_hand:
