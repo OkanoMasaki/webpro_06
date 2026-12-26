@@ -6,21 +6,21 @@
 </head>
 <body>
   <h2><%= data.name %>の編集</h2>
-  <form action="/voiceactor/update/<%= data.id - 1 %>" method="POST">
+  <form action="/voiceactor/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>氏名</td><td><input type="text" name="" value="<%= data.id %>"></td></tr>
-      <tr><td>生年月日</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>氏名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>生年月日</td><td><input type="text" name="birthday" value="<%= data.birthday %>"></td></tr>
       <tr><td >出身地</td><td><input type="text" name="birthplace" value="<%= data.birthplace %>"></td></tr>
       <tr><td>所属事務所</td><td><input type="text" name="agency" value="<%= data.agency %>"></td></tr>
-      <tr><td>活動開始年</td><td><input type="text" name="debutYear" value="<%= data.debutYear %>"></td></tr>
-      <tr><td>代表作品1</td><td><input type="text" name="work1" value="<%= data.work1 %>"></td></tr>
-      <tr><td>担当キャラクター1</td><td><input type="text" name="character1" value="<%= data.character1 %>"></td></tr>
+      <tr><td>活動開始年</td><td><input type="number" name="debutYear" value="<%= data.debutYear %>"></td></tr>
+      <tr><td>代表作品1</td><td><input type="text" name="work1" value="<%= data.work1 %>" required></td></tr>
+      <tr><td>担当キャラクター1</td><td><input type="text" name="character1" value="<%= data.character1%>" required></td></tr>
       <tr><td>代表作品2</td><td><input type="text" name="work2" value="<%= data.work2 %>"></td></tr>
       <tr><td>担当キャラクター2</td><td><input type="text" name="character2" value="<%= data.character2 %>"></td></tr>
     </table>
-    <input type="submit" value="登録">
+    <input type="submit" value="更新">
   </form>
-  <a href="/voiceactor/">一覧に戻る</a>
+  <a href="/voiceactor/<%= id %>">詳細に戻る</a>
 </body>
 </html>

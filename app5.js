@@ -683,7 +683,7 @@ let voiceactor = [
         birthday: "1991/6/26",
         birthplace: "神奈川県",
         agency: "アクロスエンタテインメント",
-        debutYear: "2011",
+        debutYear: 2011,
         work1: "鬼滅の刃",
         character1: "竈門炭治郎",
         work2: "チェンソーマン",
@@ -696,7 +696,7 @@ let voiceactor = [
         birthday: "1994/10/16",
         birthplace: "愛知県",
         agency: "ラクーンドック",
-        debutYear: "2014",
+        debutYear: 2014,
         work1: "鬼滅の刃",
         character1: "竈門禰󠄀豆子",
         work2: "アオのハコ",
@@ -709,11 +709,11 @@ let voiceactor = [
         birthday: "1994/1/17",
         birthplace: "富山県",
         agency: "81プロデュース",
-        debutYear: "2016",
+        debutYear: 2016,
         work1: "アオのハコ",
         character1: "鹿野千夏",
         work2: "チェンソーマン",
-        character2: "レぜ",
+        character2: "レゼ",
     },
 
    {
@@ -722,7 +722,7 @@ let voiceactor = [
         birthday: "2004/8/24",
         birthplace: "千葉県",
         agency: "エイベックス・ピクチャーズ",
-        debutYear: "2012",
+        debutYear: 2012,
         work1: "リメンバー・ミー",
         character1: "ミゲル",
         work2: "どこよりも遠い場所にいる君へ",
@@ -735,7 +735,7 @@ let voiceactor = [
         birthday: "2005/3/31",
         birthplace: "東京都",
         agency: "81プロデュース",
-        debutYear: "2020",
+        debutYear: 2020,
         work1: "呪術廻戦",
         character1: "天内理子",
         work2: "超かぐや姫！",
@@ -767,11 +767,11 @@ app.post("/voiceactor", (req, res) => {
   const birthday = req.body.birthday;
   const birthplace = req.body.birthplace;
   const agency = req.body.agency;
-  const debutYear = req.body.debutYear;
-  const work1 = req.body. work1;
-  const character1 = req.body. character1;
-  const work2 = req.body. work2;
-  const character2 = req.body. character2;
+  const debutYear = Number(req.body.debutYear);
+  const work1 = req.body.work1;
+  const character1 = req.body.character1;
+  const work2 = req.body.work2;
+  const character2 = req.body.character2;
 
   voiceactor.push({
     id: id,
@@ -784,7 +784,7 @@ app.post("/voiceactor", (req, res) => {
     character1: character1,
     work2: work2,
     character2: character2,
-  }),
+  });
 
   console.log(voiceactor);
   res.render('voiceactor', {data: voiceactor});
@@ -803,7 +803,7 @@ app.post("/voiceactor/update/:number", (req, res) => {
   voiceactor[req.params.number].birthday = req.body.birthday;
   voiceactor[req.params.number].birthplace = req.body.birthplace;
   voiceactor[req.params.number].agency = req.body.agency;
-  voiceactor[req.params.number].debutYear = req.body.debutYear;
+  voiceactor[req.params.number].debutYear = Number(req.body.debutYear);
   voiceactor[req.params.number].work1 = req.body.work1;
   voiceactor[req.params.number].character1 = req.body.character1;
   voiceactor[req.params.number].work2 = req.body.work2;
